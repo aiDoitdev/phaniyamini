@@ -27,9 +27,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 /* hero */
 .hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 28%,var(--navy2),var(--ink) 75%)}
 .hb{position:absolute;inset:0;will-change:transform}
-.hb img,.hb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hb video{opacity:0;transition:opacity 1.8s}
-.hb video.on{opacity:1}
+.hb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,180,90,.56);border-radius:5px;background:var(--curl-frame) center/100% 100% no-repeat;z-index:4;pointer-events:none;opacity:0}
 .hero.frame-ready::before{animation:frame-reveal 1.2s cubic-bezier(.2,.8,.2,1) forwards}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,30,.72),rgba(6,11,30,.82) 42%,rgba(6,11,30,.94))}
@@ -89,17 +87,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .fam div+div{margin-top:34px}.fam small{display:block;color:var(--gold);font-style:italic;font-size:1.1rem}
 .fam h3{font-weight:500;font-size:1.7rem;margin:2px 0 8px;color:var(--gold)}
 .fam p{max-width:36ch;margin:0 auto;line-height:1.72}
-.end{padding:64px 28px calc(48px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(var(--navy),var(--ink))}
-.end h2{font-weight:400;font-style:italic;font-size:2.6rem;line-height:1.15;margin-bottom:12px}
-.btn{display:block;margin:14px auto 0;max-width:280px;padding:15px;border-radius:50px;text-decoration:none;color:var(--ink);background:var(--gold);font-weight:600;letter-spacing:.04em}
-.btn.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+/* wedding video */
+.film{padding:0 0 48px;text-align:center;background:linear-gradient(180deg,var(--navy),var(--ink))}
+.film-player{position:relative;isolation:isolate;width:100%;margin:0;overflow:hidden;border-radius:0;background:#000}
+.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:inherit;background:#000;opacity:.78;transition:opacity .4s}
+.film-player::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(6,11,30,.08),rgba(6,11,30,.32));pointer-events:none}
+.film-title{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:16px;color:var(--champ);font-size:clamp(1.9rem,8vw,2.6rem);font-style:italic;font-weight:400;line-height:1.15;text-shadow:0 3px 20px rgba(0,0,0,.85)}
+.film-sound{position:absolute;right:14px;bottom:14px;z-index:2;min-height:40px;padding:8px 13px;border:1px solid rgba(239,220,174,.72);border-radius:24px;background:rgba(6,11,30,.78);color:var(--champ);font:500 .9rem/1 "Cormorant Garamond","Noto Serif Telugu",Georgia,serif;cursor:pointer;backdrop-filter:blur(8px)}
+.film-sound:hover{background:rgba(6,11,30,.94)}
+.film-sound:disabled{cursor:default;opacity:.8}
+.film-date{margin:0;padding:14px 0 0;color:var(--champ);font-size:clamp(2rem,8vw,2.4rem);font-weight:500;letter-spacing:.16em}
+.film .cd{max-width:440px;margin:12px auto 0;padding:14px 8px;border:1px solid rgba(217,180,90,.72);border-radius:16px;background:rgba(6,11,30,.24)}
+.film .cd b{font-size:clamp(1.35rem,5vw,1.7rem)}
+.film .cd span{color:var(--gold);font-size:.78rem;opacity:.9}
+.site-footer{background:var(--ink)}
+.end{display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:280px;aspect-ratio:4160/5536;padding:24px;text-align:center;background:linear-gradient(180deg,rgba(6,11,30,.68),rgba(6,11,30,.86)),url("https://res.cloudinary.com/xfxcqxsk/image/upload/f_auto,q_auto,w_960/v1797219225/_MG_0727.jpg") center/cover no-repeat}
+.end>*{position:relative;z-index:1}
+.end-copy{max-width:100%;margin:auto}
+.end h2{margin:0 auto 14px;font-size:clamp(2rem,8vw,2.5rem);font-weight:400;font-style:italic;line-height:1.12;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.end-copy p{max-width:32ch;margin:0 auto;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.end-contacts-section{padding:16px 20px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,180,90,.2);background:linear-gradient(180deg,var(--ink),var(--navy));text-align:center}
+.end-contacts{display:grid;gap:6px;max-width:100%;margin:0 auto}
+.end-contacts a{display:block;min-height:44px;padding:8px 0;color:var(--champ);font-size:clamp(.625rem,3.2vw,1rem);line-height:1.4;text-decoration:none;white-space:nowrap}
+.end-contacts .contact-name{color:var(--gold);font-weight:600}
+.end-contacts .contact-number{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:400}
+.end-contacts a:hover{text-decoration:underline;text-underline-offset:3px}
 .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.2s,transform 1.2s,filter 1.2s}.rv.in{opacity:1;transform:none;filter:none}
-#app>section,#app>.end{position:relative}
+#app>section,#app>.end,#app>.site-footer>.end{position:relative}
 #app>section>*{position:relative;z-index:1}
-#app>section::after,#app>.end::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,180,90,.28);border-radius:12px;background:var(--curl-frame) center/100% 100% no-repeat;pointer-events:none;z-index:0;opacity:0}
+#app>section::after,#app>.end::before,#app>.site-footer>.end::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,180,90,.28);border-radius:12px;background:var(--curl-frame) center/100% 100% no-repeat;pointer-events:none;z-index:0;opacity:0}
 #app>.evs::after{display:none}
-#app>.end::before{background:none}
-#app>section.frame-ready::after,#app>.end.frame-ready::before{animation:frame-reveal 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+#app>.film::after{display:none}
+#app>.end::before,#app>.site-footer>.end::before{background:none}
+#app>section.frame-ready::after,#app>.end.frame-ready::before,#app>.site-footer>.end.frame-ready::before{animation:frame-reveal 1.2s cubic-bezier(.2,.8,.2,1) forwards}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.ln b{transform:none}.rv,.w,.story .te{opacity:1;transform:none;filter:none}.im{clip-path:none!important}.pi{transform:none}.starfall i{animation:none!important}.starfall{display:none}}
 </style>
 </head>
@@ -110,10 +130,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <header class="hero" id="hero" lang="te">
   <div class="hb" id="hb">
     <img src="https://res.cloudinary.com/xfxcqxsk/image/upload/v1797184056/c920be18-cded-480b-9f49-222a973d9f52.webp" alt="" fetchpriority="high" onerror="this.remove()">
-    <video id="hv" muted loop playsinline webkit-playsinline preload="metadata" poster="https://res.cloudinary.com/xfxcqxsk/image/upload/v1797184056/c920be18-cded-480b-9f49-222a973d9f52.webp" aria-hidden="true">
-      <source src="assets/video/hero.webm" type="video/webm">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-    </video>
   </div>
   <div class="starfall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero-invocation">
@@ -154,7 +170,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="v"><p>Kalyana Vedika, Sri Chinta Subbarayudu Charitable Trust, Chelluru Road, Pasalapudi</p>
     <p class="te">కళ్యాణవేదిక, శ్రీ చింతా సుబ్బారాయుడు ఛారిటబుల్ ట్రస్ట్, చెల్లూరు రోడ్, పసలపూడి</p></div>
     <a class="lk" href="https://maps.app.goo.gl/M4TZwfyvC1tVm9Am6" target="_blank" rel="noopener">Venue map · Ramachandarapuram</a>
-    <div class="cd" aria-label="Countdown to the wedding"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div>
   </article>
   <article class="ev rv">
     <div class="n">22</div>
@@ -169,11 +184,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   </article>
 </section>
 
-<footer class="end">
-  <h2 class="rv">We’d love to see you there</h2>
-  <p class="te rv" style="color:var(--champ)">తప్పక విచ్చేసి వధూవరులను ఆశీర్వదించగలరు</p>
-  <a class="btn rv" href="tel:+917396577774">Murari Ramanjaneyulu<br>73965 77774 · Nidadavolu</a>
-  <a class="btn o rv" href="tel:+919989902499">Vaddi Udhay Bhanu<br>99899 02499 · Ramchandrapuram</a>
+<section class="film" aria-labelledby="film-title">
+  <div class="film-player rv" id="film-player">
+    <video id="film-video" playsinline preload="none" poster="https://res.cloudinary.com/xfxcqxsk/image/upload/v1797184056/c920be18-cded-480b-9f49-222a973d9f52.webp" aria-label="Phani and Yamini's wedding video">
+      <source src="https://res.cloudinary.com/xfxcqxsk/video/upload/v1797185994/P-Y_2.mp4" type="video/mp4">
+    </video>
+    <h2 id="film-title" class="film-title">Forever Begins</h2>
+    <button class="film-sound" id="film-sound" type="button" aria-label="Mute video" aria-pressed="true">Sound on</button>
+  </div>
+  <p class="film-date rv">19-12-2026</p>
+  <div class="cd rv" aria-label="Countdown to the wedding"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div>
+</section>
+
+<footer class="site-footer">
+  <div class="end">
+    <div class="end-copy">
+      <h2 class="rv">We’d love to see you there</h2>
+      <p class="te rv" style="color:var(--champ)">తప్పక విచ్చేసి వధూవరులను ఆశీర్వదించగలరు</p>
+    </div>
+  </div>
+  <div class="end-contacts-section">
+    <div class="end-contacts rv" role="group" aria-label="Contact the families">
+      <a href="tel:+917396577774"><span class="contact-name">Murari Ramanjaneyulu</span> · <span class="contact-number">73965 77774</span> · Nidadavolu</a>
+      <a href="tel:+919989902499"><span class="contact-name">Vaddi Udhay Bhanu</span> · <span class="contact-number">99899 02499</span> · Ramchandrapuram</a>
+    </div>
+  </div>
 </footer>
 </div>
 
@@ -181,15 +216,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 (function(){
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;
-var hv=$('#hv'),hb=$('#hb'),hc=$('#hc'),bar=$('#bar i');
+var hb=$('#hb'),hc=$('#hc'),bar=$('#bar i');
 
-/* hero video: autoplay, fall back to poster */
-if(sd||rm){hv.remove()}else{
-  hv.muted=true;hv.setAttribute('muted','');
-  var go=function(){var p=hv.play();p&&p.then(function(){hv.classList.add('on')}).catch(function(){})};
-  hv.addEventListener('playing',function(){hv.classList.add('on')});
-  go();addEventListener('touchstart',function(){hv.paused&&go()},{once:true,passive:true});
-  new IntersectionObserver(function(e){e[0].isIntersecting?go():hv.pause()}).observe($('#hero'));
+/* wedding video: prefer sound, fall back to muted autoplay if the browser blocks it */
+var fv=$('#film-video'),fp=$('#film-player'),fs=$('#film-sound'),userMuted=false;
+if(fv&&fp){
+  var updateSound=function(label){
+    fs.textContent=label||(fv.muted?'Sound off':'Sound on');
+    fs.setAttribute('aria-label',fv.muted?'Turn sound on':'Mute video');
+    fs.setAttribute('aria-pressed',String(!fv.muted));
+  };
+  var playFilm=function(withSound){
+    fv.muted=!withSound;
+    updateSound(withSound?'Sound on':(userMuted?'Sound off':'Tap for sound'));
+    var p=fv.play();
+    p&&p.then(function(){},function(){
+      if(withSound&&!userMuted){
+        fv.muted=true;updateSound('Tap for sound');
+        var mutedPlay=fv.play();
+        mutedPlay&&mutedPlay.catch(function(){updateSound('Tap to play')});
+      }else{updateSound('Tap to play')}
+    });
+  };
+  fs.addEventListener('click',function(){
+    if(fv.muted){userMuted=false;playFilm(true)}
+    else{userMuted=true;fv.muted=true;updateSound('Sound off')}
+  });
+  fv.addEventListener('error',function(){fs.disabled=true;updateSound('Video unavailable')});
+  if(rm||sd){fv.muted=true;updateSound('Play with sound')}else{
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){playFilm(!userMuted)}else{fv.pause()}})},{threshold:.35}).observe(fp);
+  }
 }
 
 /* reveals */
@@ -197,7 +253,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 $$('.rv').forEach(function(el){rm?el.classList.add('in'):io.observe(el)});
 
 /* reveal a fine gold frame as each section enters view */
-var frameTargets=$$('.hero,#app>section,#app>.end');
+var frameTargets=$$('.hero,#app>section,#app>.end,#app>.site-footer>.end');
 if(rm){frameTargets.forEach(function(el){el.classList.add('frame-ready')})}else{
   var fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('frame-ready');fio.unobserve(e.target)}})},{threshold:.06});
   frameTargets.forEach(function(el){fio.observe(el)});
